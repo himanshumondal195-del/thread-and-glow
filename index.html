@@ -98,7 +98,7 @@ function render(){
  const q=search.value.trim().toLowerCase();
  const shown=items.filter(p=>(active==='All'||p.cat===active)&&(!q||(p.title+' '+p.cat+' '+p.pitch).toLowerCase().includes(q)));
  document.getElementById('count').textContent=shown.length+' '+(shown.length===1?'find':'finds');
- grid.innerHTML=shown.length?shown.map((p,i)=>'<a class="card" href="#'+encodeURIComponent(p.slug)+'" data-slug="'+esc(p.slug)+'"><div class="photo"><span class="badge">The edit</span><img loading="lazy" src="'+esc(asset(p.img))+'" alt="'+esc(p.title)+'"></div><div class="card-body"><div class="category">'+esc(p.cat)+'</div><h3>'+esc(p.title)+'</h3><div class="card-foot"><span>Thoughtfully selected</span><span class="view">Discover ↗</span></div></div></a>').join(''):'<div class="empty">No finds match that search. Try another word or category.</div>';
+ grid.innerHTML=shown.length?shown.map((p,i)=>'<a class="card" href="#'+encodeURIComponent(p.slug)+'" data-slug="'+esc(p.slug)+'"><div class="photo"><img loading="lazy" src="'+esc(asset(p.img))+'" alt="'+esc(p.title)+'"></div><div class="card-body"><div class="category">'+esc(p.cat)+'</div><h3>'+esc(p.title)+'</h3><div class="card-foot"><span>Thoughtfully selected</span><span class="view">Discover ↗</span></div></div></a>').join(''):'<div class="empty">No finds match that search. Try another word or category.</div>';
  grid.querySelectorAll('[data-slug]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDetail(a.dataset.slug)}));
 }
 function setFilters(){
@@ -115,9 +115,10 @@ function openDetail(slug){
  document.getElementById('dpoints').innerHTML=(p.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
  document.getElementById('buyname').textContent=p.title;
  const buy=document.getElementById('buybtn');buy.href=p.url;buy.onclick=()=>{};
- document.getElementById('detail').classList.add('open');document.getElementById('detail').setAttribute('aria-hidden','false');document.getElementById('buybar').classList.add('show');document.body.style.overflow='hidden';history.replaceState(null,'','#'+encodeURIComponent(slug));
+ document.getElementById('detail').classList.add('open');document.getElementById('detail').setAttribute('aria-hidden','false');document.getElementById('buybar').classList.add('show');document.body.style.overflow='hidden';if(decodeURIComponent(location.hash.slice(1))!==slug)history.pushState({product:slug},'', '#'+encodeURIComponent(slug));
 }
-window.closeDetail=function(){document.getElementById('detail').classList.remove('open');document.getElementById('detail').setAttribute('aria-hidden','true');document.getElementById('buybar').classList.remove('show');document.body.style.overflow='';history.replaceState(null,'',location.pathname);};
+window.closeDetail=function(fromPop){document.getElementById('detail').classList.remove('open');document.getElementById('detail').setAttribute('aria-hidden','true');document.getElementById('buybar').classList.remove('show');document.body.style.overflow='';if(!fromPop&&location.hash)history.back();};
+window.addEventListener('popstate',function(){if(location.hash){const slug=decodeURIComponent(location.hash.slice(1));if(items.some(p=>p.slug===slug)){openDetail(slug);return;}}if(document.getElementById('detail').classList.contains('open'))closeDetail(true);});
 search.addEventListener('input',render);
 document.getElementById('year').textContent=new Date().getFullYear();
 fetch(BASE+'data/products.json').then(r=>{if(!r.ok)throw Error('Could not load products');return r.json()}).then(data=>{items=Array.isArray(data)?data:(data.items||[]);setFilters();render();const slug=decodeURIComponent(location.hash.slice(1));if(slug)openDetail(slug)}).catch(()=>{grid.innerHTML='<div class="empty">The product collection is being prepared. Please check back soon.</div>'});
