@@ -1,0 +1,42 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: products
+    label: Products
+    type: file
+    path: data/products.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        hidden: true
+      - name: slug
+        type: string
+        required: true
+        description: Stable product page identifier. Keep it unchanged when editing a product.
+      - name: title
+        type: string
+        required: true
+      - name: cat
+        type: string
+        required: true
+        description: Product category, for example Skincare, Makeup, Hair Care, or Home & Living.
+      - name: pitch
+        type: text
+        required: true
+      - name: points
+        type: string
+        list: true
+      - name: url
+        type: string
+        required: true
+        description: Exact Amazon Associates link for this product.
+      - name: img
+        type: image
+        required: true
+
+settings:
+  content:
+    merge: true
