@@ -59,7 +59,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
 var S={site:'https://himanshumondal195-del.github.io/thread-and-glow/',items:[]};
 var app=document.getElementById('app'),CAN=false,ART=null,AS=null;
-function imageUrl(v){if(!v)return '';if(/^data:|^https?:/i.test(v))return v;return new URL(String(v).replace(/^\\/+/,''),document.baseURI).href}\nfunction h(t,a,k){var e=document.createElement(t);a=a||{};for(var n in a){if(n==='text')e.textContent=a[n];else e.setAttribute(n,a[n])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+function imageUrl(v){
+ if(!v)return '';
+ if(/^data:|^https?:/i.test(v))return v;
+ return new URL(String(v).replace(/^\/+/,''),document.baseURI).href;
+}
+function h(t,a,k){var e=document.createElement(t);a=a||{};for(var n in a){if(n==='text')e.textContent=a[n];else e.setAttribute(n,a[n])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
 function note(t){var n=h('div',{class:'toast',text:t});document.body.appendChild(n);setTimeout(function(){n.remove()},4000)}
 function slugOf(t){var s=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,'')||'pick',b=s,i=2;while(S.items.some(function(x){return x.slug===s})){s=b+'-'+i++}return s}
 function doc(){
@@ -105,7 +110,8 @@ it={id:Date.now().toString(36),slug:slugOf(t),title:t,cat:$('a-c').value,pitch:p
 S.items.unshift(it);return ART.publish(doc())
 }).catch(function(e){if(it)S.items=S.items.filter(function(x){return x!==it});b.disabled=false;m.textContent=e&&e.code==='not_writer'?'This view is read-only.':'Could not save ('+((e&&(e.code||e.message))||'unknown')+'). Try again.'})}}
 function route(){var k=location.hash.slice(1),it=S.items.filter(function(x){return x.slug===k})[0];app.textContent='';app.appendChild(head());document.body.classList.toggle('pdp',!!it);app.appendChild(it?post(it):home());app.appendChild(foot());window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);\nfetch('data/products.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Product data unavailable');return r.json()}).then(function(items){S.items=Array.isArray(items)?items:[];route()}).catch(function(e){console.error(e);route();note('Products could not load. Please refresh.')});
+window.addEventListener('hashchange',route);
+fetch('data/products.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Product data unavailable');return r.json()}).then(function(items){S.items=Array.isArray(items)?items:[];route()}).catch(function(e){console.error(e);route();note('Products could not load. Please refresh.')});
 if(typeof claude!=='undefined'){(async function(){try{ART=await claude.use('artifact');AS=await claude.use('assets');var U=await claude.use('user');if(U){CAN=!!((await U.isOwner())||(await U.canEdit()))}}catch(e){}if(CAN)route()})()}
 })();
 </script></body></html>
