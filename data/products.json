@@ -5,7 +5,6 @@
     "title": "e.l.f. SKIN Holy Hydration! Hydrated Ever After Skincare Mini Kit",
     "cat": "Skincare",
     "pitch": "Get fresh, soft, and hydrated skin with the e.l.f. Holy Hydration! Skincare Mini Kit. A complete travel-friendly skincare set for your daily skincare routine.",
-    "points": [],
     "url": "https://link.amazon/B0bvsId53",
     "img": "/uploads/e-l-f-skin-holy-hydration-hydrated-ever.jpg"
   },
@@ -41,5 +40,20 @@
     ],
     "url": "https://link.amazon/B0g27NpR9",
     "img": "/uploads/lovery-almond-milk-honey-beauty-personal-care-gift-basket.jpg"
+  },
+  {
+    "slug": "olaplex-no7-bonding-hair-oil",
+    "title": "OLAPLEX Nº.7 Bonding Hair Oil, High Shine",
+    "cat": "Hair Care",
+    "pitch": "Discover OLAPLEX Nº.7 Bonding Hair Oil, a lightweight finishing oil designed to add shine and help protect hair from heat styling up to 450°F/232°C. Suitable for wet or dry hair.",
+    "points": [
+      "Adds beautiful shine to hair",
+      "Heat protection up to 450°F/232°C",
+      "Can be used on wet or dry hair",
+      "Contains Vitamin E and Sunflower Seed Oil",
+      "Lightweight bonding hair oil"
+    ],
+    "url": "https://link.amazon/B0fVWrOYk",
+    "img": "/uploads/1000352404.png"
   }
 ]
