@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ed">
+<meta name="description" content="Thread & Glow — thoughtfully selected beauty, haircare and lifestyle finds.">
+<title>Thread & Glow — The Edit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f3ed;--card:#fffefa;--ink:#24251f;--muted:#77776e;--line:#e5e0d6;--green:#344c3d;--clay:#b66f50;--soft:#e9e7dc;--shadow:0 16px 40px rgba(43,42,34,.08}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'DM Sans',sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}
+.shell{max-width:1180px;margin:auto;padding:0 22px}
+.topline{height:34px;background:var(--green);color:#f9f5eb;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:20;background:rgba(246,243,237,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:700 25px 'Playfair Display',serif;letter-spacing:-.04em;text-decoration:none}.logo span{color:var(--clay)}
+.navtag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:54px 0 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:700}
+h1,h2,h3,p{margin-top:0}.hero h1{font:600 clamp(42px,6vw,76px)/.99 'Playfair Display',serif;letter-spacing:-.045em;max-width:690px;margin:15px 0 18px}
+.hero p{color:var(--muted);font-size:16px;max-width:430px;margin:0}
+.hero-note{justify-self:end;max-width:260px;border-left:1px solid var(--clay);padding:5px 0 5px 18px;color:var(--muted);font-size:13px}
+.rule{height:1px;background:var(--line)}
+.toolbar{padding:25px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 15px;color:var(--muted);font-size:12px;cursor:pointer}
+.chip.active,.chip:hover{background:var(--green);border-color:var(--green);color:white}
+.search{display:flex;align-items:center;gap:8px;border-bottom:1px solid #bcb8ad;padding:7px 2px;min-width:210px}
+.search input{border:0;outline:0;background:transparent;width:100%;color:var(--ink);font-size:13px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 18px}
+.section-head h2{font:600 27px 'Playfair Display',serif;margin:0}
+.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);text-decoration:none;display:block;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.photo{position:relative;background:#eeece5;aspect-ratio:4/4.6;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transition:transform .45s}
+.card:hover .photo img{transform:scale(1.035)}
+.badge{position:absolute;top:13px;left:13px;background:rgba(255,254,250,.92);padding:5px 9px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.card-body{padding:16px 16px 18px}
+.category{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--clay);font-weight:700;margin-bottom:7px}
+.card h3{font:600 19px/1.25 'Playfair Display',serif;margin:0 0 10px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:11px;color:var(--muted)}
+.view{color:var(--green);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.empty{grid-column:1/-1;padding:50px 0;text-align:center;color:var(--muted)}
+footer{background:#eae7de;padding:36px 0 28px}
+.footrow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:start}
+.footbrand{font:700 24px 'Playfair Display',serif}.footcopy{max-width:460px;color:var(--muted);font-size:12px}
+.legal{border-top:1px solid #d5d0c4;margin-top:25px;padding-top:15px;color:var(--muted);font-size:11px}
+.detail{position:fixed;inset:0;z-index:40;background:var(--paper);overflow:auto;display:none}
+.detail.open{display:block}
+.detailbar{position:sticky;top:0;background:rgba(246,243,237,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:2}
+.detailbar .shell{height:62px;display:flex;align-items:center;justify-content:space-between}
+.backbtn{border:0;background:none;padding:8px 0;cursor:pointer;color:var(--green);font-weight:700}
+.detailinner{max-width:1050px;margin:26px auto 130px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.detailimage{background:#eeece5;position:sticky;top:90px}
+.detailimage img{display:block;width:100%;max-height:680px;object-fit:contain;mix-blend-mode:multiply}
+.detailcopy{padding:18px 0}
+.detailcopy h2{font:600 clamp(30px,4vw,46px)/1.08 'Playfair Display',serif;letter-spacing:-.03em;margin:12px 0}
+.detailcopy .pitch{color:var(--muted);font-size:15px;margin:18px 0 22px}
+.points{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none;margin:0}
+.points li{padding:7px 0 7px 22px;position:relative;font-size:13px}
+.points li:before{content:'✳';position:absolute;left:0;color:var(--clay)}
+.disclaimer{font-size:11px;color:var(--muted);margin-top:15px}
+.buybar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,254,250,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));z-index:5;display:none}
+.buybar.show{display:block}
+.buyinner{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.buyname{font-size:12px;font-weight:700;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybtn{background:var(--green);color:#fff;text-decoration:none;padding:13px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.buybtn:hover{background:#24382c}
+@media(max-width:760px){.shell{padding:0 16px}.nav{height:66px}.navtag{font-size:9px}.hero{padding:38px 0 30px;grid-template-columns:1fr;gap:20px}.hero h1{font-size:49px}.hero-note{justify-self:start;max-width:none}.toolbar{align-items:stretch}.filters{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.chip{white-space:nowrap}.search{min-width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.card-body{padding:12px}.card h3{font-size:16px}.card-foot{font-size:9px}.section-head h2{font-size:24px}.detailinner{grid-template-columns:1fr;gap:12px;margin-top:12px;padding:0 16px}.detailimage{position:relative;top:auto}.detailimage img{max-height:430px}.detailcopy{padding:8px 0}.detailcopy h2{font-size:34px}.buyinner{gap:10px}.buyname{font-size:10px;max-width:48%}.buybtn{padding:13px 17px;font-size:11px}}
+@media(min-width:761px) and (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="topline">A considered edit of beauty & everyday finds</div>
+<header><div class="shell nav"><a class="logo" href="#" onclick="closeDetail();return false">Thread <span>&</span> Glow</a><div class="navtag">The beauty & lifestyle edit</div></div></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">Discover · Explore · Find your favourite</div><h1>Good finds.<br>Beautifully chosen.</h1><p>Thoughtful picks across skincare, makeup, haircare and everyday living — with the details to help you shop with confidence.</p></div><div class="hero-note">A little inspiration for your next favourite find. Curated with care, one product at a time.</div></section>
+<div class="rule"></div>
+<section class="toolbar"><div class="filters" id="filters"><button class="chip active" data-cat="All">All finds</button></div><label class="search" aria-label="Search products"><span>⌕</span><input id="search" type="search" placeholder="Search the edit…"></label></section>
+<div class="section-head"><h2>Currently in the edit</h2><span class="count" id="count"></span></div>
+<section class="grid" id="grid"><div class="empty">Loading the edit…</div></section>
+</main>
+<footer><div class="shell"><div class="footrow"><div><div class="footbrand">Thread & Glow</div><div class="navtag">Finds worth a closer look.</div></div><p class="footcopy">We share product discoveries and useful details to make browsing easier. Product information may change, so please check the retailer’s page before purchasing.</p></div><div class="legal">As an Amazon Associate, we earn from qualifying purchases. This site may contain affiliate links. © <span id="year"></span> Thread & Glow.</div></div></footer>
+<section class="detail" id="detail" aria-hidden="true"><div class="detailbar"><div class="shell"><button class="backbtn" onclick="closeDetail()">← Back to the edit</button><a class="logo" href="#" onclick="closeDetail();return false">Thread <span>&</span> Glow</a></div></div><div class="detailinner"><div class="detailimage"><img id="dimg" alt=""></div><div class="detailcopy"><div class="eyebrow" id="dcat"></div><h2 id="dtitle"></h2><p class="pitch" id="dpitch"></p><ul class="points" id="dpoints"></ul><p class="disclaimer">Product details are provided as a helpful overview. Please check the retailer’s listing for the latest specifications, price and availability.</p></div></div><div class="buybar" id="buybar"><div class="buyinner"><div class="buyname" id="buyname"></div><a class="buybtn" id="buybtn" target="_blank" rel="sponsored nofollow noopener">View on Amazon ↗</a></div></div></section>
+<script>
+(function(){
+const BASE='/thread-and-glow/';
+const grid=document.getElementById('grid'),filters=document.getElementById('filters'),search=document.getElementById('search');
+let items=[],active='All';
+function asset(src){if(!src)return '';if(/^https?:|^data:/i.test(src))return src;return BASE+src.replace(/^\/+/, '')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const shown=items.filter(p=>(active==='All'||p.cat===active)&&(!q||(p.title+' '+p.cat+' '+p.pitch).toLowerCase().includes(q)));
+ document.getElementById('count').textContent=shown.length+' '+(shown.length===1?'find':'finds');
+ grid.innerHTML=shown.length?shown.map((p,i)=>'<a class="card" href="#'+encodeURIComponent(p.slug)+'" data-slug="'+esc(p.slug)+'"><div class="photo"><span class="badge">The edit</span><img loading="lazy" src="'+esc(asset(p.img))+'" alt="'+esc(p.title)+'"></div><div class="card-body"><div class="category">'+esc(p.cat)+'</div><h3>'+esc(p.title)+'</h3><div class="card-foot"><span>Thoughtfully selected</span><span class="view">Discover ↗</span></div></div></a>').join(''):'<div class="empty">No finds match that search. Try another word or category.</div>';
+ grid.querySelectorAll('[data-slug]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDetail(a.dataset.slug)}));
+}
+function setFilters(){
+ const cats=['All',...new Set(items.map(p=>p.cat).filter(Boolean))];
+ filters.innerHTML=cats.map(c=>'<button class="chip '+(c===active?'active':'')+'" data-cat="'+esc(c)+'">'+(c==='All'?'All finds':esc(c))+'</button>').join('');
+ filters.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.cat;setFilters();render()}));
+}
+function openDetail(slug){
+ const p=items.find(x=>x.slug===slug);if(!p)return;
+ document.getElementById('dimg').src=asset(p.img);document.getElementById('dimg').alt=p.title;
+ document.getElementById('dcat').textContent=p.cat||'Selected find';
+ document.getElementById('dtitle').textContent=p.title;
+ document.getElementById('dpitch').textContent=p.pitch||'Explore the product details on the retailer’s page.';
+ document.getElementById('dpoints').innerHTML=(p.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+ document.getElementById('buyname').textContent=p.title;
+ const buy=document.getElementById('buybtn');buy.href=p.url;buy.onclick=()=>{};
+ document.getElementById('detail').classList.add('open');document.getElementById('detail').setAttribute('aria-hidden','false');document.getElementById('buybar').classList.add('show');document.body.style.overflow='hidden';history.replaceState(null,'','#'+encodeURIComponent(slug));
+}
+window.closeDetail=function(){document.getElementById('detail').classList.remove('open');document.getElementById('detail').setAttribute('aria-hidden','true');document.getElementById('buybar').classList.remove('show');document.body.style.overflow='';history.replaceState(null,'',location.pathname);};
+search.addEventListener('input',render);
+document.getElementById('year').textContent=new Date().getFullYear();
+fetch(BASE+'data/products.json').then(r=>{if(!r.ok)throw Error('Could not load products');return r.json()}).then(data=>{items=Array.isArray(data)?data:(data.items||[]);setFilters();render();const slug=decodeURIComponent(location.hash.slice(1));if(slug)openDetail(slug)}).catch(()=>{grid.innerHTML='<div class="empty">The product collection is being prepared. Please check back soon.</div>'});
+})();
+</script>
+</body></html>
