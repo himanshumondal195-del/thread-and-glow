@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff3f7"/><stop offset=".55" stop-color="#ffd4e2"/><stop offset="1" stop-color="#f58caf"/></linearGradient>
+ <linearGradient id="tube" x2="1"><stop stop-color="#ff9ab5"/><stop offset=".48" stop-color="#fa426f"/><stop offset="1" stop-color="#c91650"/></linearGradient>
+ <linearGradient id="cap" x2="1"><stop stop-color="#f94c78"/><stop offset=".5" stop-color="#c91650"/><stop offset="1" stop-color="#ff799b"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1000" height="1000" rx="48" fill="url(#bg)"/>
+<circle cx="800" cy="170" r="210" fill="#fff" opacity=".25"/>
+<ellipse cx="470" cy="850" rx="290" ry="55" fill="#a51d4e" opacity=".22" filter="url(#shadow)"/>
+<path d="M105 700 C160 520 280 500 350 610 C410 705 295 810 180 795Z" fill="#ed174e" opacity=".88"/>
+<path d="M130 700 C185 590 265 565 315 630" fill="none" stroke="#ff9bb5" stroke-width="18" stroke-linecap="round" opacity=".7"/>
+<g transform="translate(290 125)">
+ <rect x="88" y="0" width="270" height="82" rx="26" fill="#e62d61"/>
+ <path d="M92 65 Q92 42 116 42 H330 Q354 42 354 65 L330 590 Q328 630 290 630 H156 Q118 630 116 590Z" fill="url(#tube)" stroke="#fff0f5" stroke-width="5"/>
+ <path d="M120 100 Q138 84 160 90 L160 580" fill="none" stroke="#ffd7e2" stroke-width="13" opacity=".45"/>
+ <rect x="150" y="620" width="150" height="155" rx="12" fill="url(#cap)" stroke="#ffdbe5" stroke-width="4"/>
+ <path d="M157 642 H293" stroke="#ffb2c8" stroke-width="7" opacity=".7"/>
+ <text x="223" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" letter-spacing="4" fill="#fff">LANEIGE</text>
+ <text x="223" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#fff">LIP GLOWY BALM</text>
+ <text x="223" y="480" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#fff">BERRY</text>
+</g>
+<g fill="#b91650" font-family="Arial,sans-serif">
+ <text x="700" y="220" font-size="42" font-weight="bold" text-anchor="middle">LANEIGE</text>
+ <text x="700" y="285" font-size="32" font-weight="bold" text-anchor="middle">LIP GLOWY BALM</text>
+ <text x="700" y="345" font-size="27" text-anchor="middle">BERRY</text>
+</g>
+<g font-family="Arial,sans-serif" fill="#64213d">
+ <rect x="600" y="420" width="320" height="74" rx="37" fill="#fff" opacity=".7"/>
+ <text x="760" y="466" font-size="25" text-anchor="middle" font-weight="bold">HYDRATING</text>
+ <rect x="600" y="520" width="320" height="74" rx="37" fill="#fff" opacity=".7"/>
+ <text x="760" y="566" font-size="25" text-anchor="middle" font-weight="bold">GLOSSY FINISH</text>
+ <rect x="600" y="620" width="320" height="74" rx="37" fill="#fff" opacity=".7"/>
+ <text x="760" y="666" font-size="25" text-anchor="middle" font-weight="bold">SHEER BERRY TINT</text>
+ <text x="700" y="790" font-size="22" text-anchor="middle">WITH SHEA BUTTER</text>
+</g>
+<g fill="#b9154c"><circle cx="820" cy="875" r="18"/><circle cx="865" cy="850" r="12"/><circle cx="900" cy="890" r="15"/></g>
+</svg>
