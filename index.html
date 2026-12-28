@@ -57,14 +57,15 @@ footer{background:#eae7de;padding:36px 0 28px}
 .backbtn{border:0;background:none;padding:8px 0;cursor:pointer;color:var(--green);font-weight:700}
 .detailinner{max-width:1050px;margin:26px auto 130px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
 .detailimage{background:#eeece5;position:sticky;top:90px}
-.detailimage img{display:block;width:100%;max-height:680px;object-fit:contain;mix-blend-mode:multiply}
+.detailimage img{display:block;width:100%;max-height:560px;object-fit:contain;mix-blend-mode:multiply}
 .detailcopy{padding:18px 0}
-.detailcopy h2{font:600 clamp(30px,4vw,46px)/1.08 'Playfair Display',serif;letter-spacing:-.03em;margin:12px 0}
-.detailcopy .pitch{color:#55564f;font-size:16px;line-height:1.85;margin:18px 0 18px}
-.details-jump{display:inline-flex;align-items:center;gap:9px;margin:0 0 12px;padding:12px 16px;border:1px solid var(--green);background:var(--green);color:#fff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.09em}
+.detailcopy h2{font:600 clamp(30px,4vw,46px)/1.08 'Playfair Display',serif;letter-spacing:-.03em;margin:12px 0 8px}
+.detail-actions{display:flex;justify-content:flex-end;align-items:center;margin:0 0 14px}
+.detailcopy .pitch{color:#55564f;font-size:16px;line-height:1.85;margin:12px 0 18px}
+.details-jump{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--green);background:var(--green);color:#fff;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.09em;white-space:nowrap}
 .scroll-hint{display:flex;align-items:center;gap:8px;margin:0 0 20px;color:#5b5b53;font-size:12px;font-weight:600}
 .scroll-hint span{color:var(--clay);font-size:18px;line-height:1}
-.feature-title{font:600 21px 'Playfair Display',serif;margin:20px 0 10px;color:var(--ink)}
+.feature-title{font:600 21px 'Playfair Display',serif;margin:20px 0 10px;color:var(--ink);scroll-margin-top:78px}
 .points{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none;margin:0}
 .points li{padding:9px 0 9px 25px;position:relative;font-size:15px;line-height:1.65;color:#393a34}
 .points li:before{content:'✳';position:absolute;left:0;color:var(--clay)}
@@ -75,7 +76,7 @@ footer{background:#eae7de;padding:36px 0 28px}
 .buyname{font-size:12px;font-weight:700;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buybtn{background:var(--green);color:#fff;text-decoration:none;padding:13px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;white-space:nowrap}
 .buybtn:hover{background:#24382c}
-@media(max-width:760px){.shell{padding:0 16px}.nav{height:58px}.navtag{font-size:9px}.hero{padding:16px 0 13px}.hero h1{font-size:32px}.hero p{font-size:12px}.hero-note{display:none}.toolbar{align-items:stretch}.filters{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.chip{white-space:nowrap}.search{min-width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.card-body{padding:12px}.card h3{font-size:16px}.card-foot{font-size:9px}.section-head h2{font-size:24px}.detailinner{grid-template-columns:1fr;gap:12px;margin-top:12px;padding:0 16px}.detailimage{position:relative;top:auto}.detailimage img{max-height:430px}.detailcopy{padding:8px 0}.detailcopy h2{font-size:34px}.buyinner{gap:10px}.buyname{font-size:10px;max-width:48%}.buybtn{padding:13px 17px;font-size:11px}}
+@media(max-width:760px){.shell{padding:0 16px}.nav{height:58px}.navtag{font-size:9px}.hero{padding:16px 0 13px}.hero h1{font-size:32px}.hero p{font-size:12px}.hero-note{display:none}.toolbar{align-items:stretch}.filters{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.chip{white-space:nowrap}.search{min-width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.card-body{padding:12px}.card h3{font-size:16px}.card-foot{font-size:9px}.section-head h2{font-size:24px}.detailinner{grid-template-columns:1fr;gap:12px;margin-top:12px;padding:0 16px}.detailimage{position:relative;top:auto}.detailimage img{max-height:340px}.detailcopy{padding:8px 0}.detailcopy h2{font-size:34px}.buyinner{gap:10px}.buyname{font-size:10px;max-width:48%}.buybtn{padding:13px 17px;font-size:11px}}
 @media(min-width:761px) and (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -90,7 +91,7 @@ footer{background:#eae7de;padding:36px 0 28px}
 <section class="grid" id="grid"><div class="empty">Loading the edit…</div></section>
 </main>
 <footer><div class="shell"><div class="footrow"><div><div class="footbrand">Thread & Glow</div><div class="navtag">Finds worth a closer look.</div></div><p class="footcopy">We share product discoveries and useful details to make browsing easier. Product information may change, so please check the retailer’s page before purchasing.</p></div><div class="legal">As an Amazon Associate, we earn from qualifying purchases. This site may contain affiliate links. © <span id="year"></span> Thread & Glow.</div></div></footer>
-<section class="detail" id="detail" aria-hidden="true"><div class="detailbar"><div class="shell"><button class="backbtn" onclick="closeDetail()">← Back to the edit</button><a class="logo" href="#" onclick="closeDetail();return false">Thread <span>&</span> Glow</a></div></div><div class="detailinner"><div class="detailimage"><img id="dimg" alt=""></div><div class="detailcopy"><div class="eyebrow" id="dcat"></div><h2 id="dtitle"></h2><p class="pitch" id="dpitch"></p><a class="details-jump" href="#detailFeatures" id="detailsJump">VIEW PRODUCT DETAILS <span>↓</span></a><p class="scroll-hint"><span>↓</span> Scroll to explore product features and details</p><h3 class="feature-title" id="detailFeatures">Key Features</h3><ul class="points" id="dpoints"></ul><p class="disclaimer">Product details are provided as a helpful overview. Please check the retailer’s listing for the latest specifications, price and availability.</p></div></div><div class="buybar" id="buybar"><div class="buyinner"><div class="buyname" id="buyname"></div><a class="buybtn" id="buybtn" target="_blank" rel="sponsored nofollow noopener">View on Amazon ↗</a></div></div></section>
+<section class="detail" id="detail" aria-hidden="true"><div class="detailbar"><div class="shell"><button class="backbtn" onclick="closeDetail()">← Back to the edit</button><a class="logo" href="#" onclick="closeDetail();return false">Thread <span>&</span> Glow</a></div></div><div class="detailinner"><div class="detailimage"><img id="dimg" alt=""></div><div class="detailcopy"><div class="eyebrow" id="dcat"></div><h2 id="dtitle"></h2><div class="detail-actions"><a class="details-jump" href="#detailFeatures" id="detailsJump">VIEW DETAILS <span>↓</span></a></div><p class="pitch" id="dpitch"></p><p class="scroll-hint"><span>↓</span> Scroll to explore product features and details</p><h3 class="feature-title" id="detailFeatures">Key Features</h3><ul class="points" id="dpoints"></ul><p class="disclaimer">Product details are provided as a helpful overview. Please check the retailer’s listing for the latest specifications, price and availability.</p></div></div><div class="buybar" id="buybar"><div class="buyinner"><div class="buyname" id="buyname"></div><a class="buybtn" id="buybtn" target="_blank" rel="sponsored nofollow noopener">View on Amazon ↗</a></div></div></section>
 <script>
 (function(){
 const BASE='/thread-and-glow/';
